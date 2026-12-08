@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Agent 头部观点收集</title>
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:rgba(80,90,120,.72); --gold:#c98a1c;
+    --blue:#4a6fa5; --berry:#c25876; --green:#3d9a6a; --line:rgba(255,255,255,.85);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#f4f1ed;color:var(--ink);position:relative;overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  body::before{content:'';position:fixed;inset:-20%;z-index:-2;
+    background:
+      radial-gradient(circle at 18% 22%,rgba(255,200,215,.62) 0%,transparent 30%),
+      radial-gradient(circle at 78% 18%,rgba(190,215,255,.58) 0%,transparent 32%),
+      radial-gradient(circle at 25% 78%,rgba(220,235,215,.52) 0%,transparent 32%),
+      radial-gradient(circle at 82% 82%,rgba(255,225,195,.58) 0%,transparent 32%),
+      radial-gradient(circle at 50% 50%,rgba(225,215,240,.38) 0%,transparent 40%);
+    filter:blur(20px);animation:breathe 14s ease-in-out infinite;}
+  body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(244,241,237,.20) 100%);}
+  @keyframes breathe{0%,100%{transform:scale(1) translate(0,0);opacity:.85;}33%{transform:scale(1.08) translate(-1.5%,1%);opacity:1;}66%{transform:scale(1.04) translate(1.5%,-1%);opacity:.92;}}
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 80px;}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:700;text-transform:uppercase;}
+  h1{font-size:42px;line-height:1.18;font-weight:800;letter-spacing:-.01em;margin:14px 0 18px;
+    background:linear-gradient(135deg,#4a6fa5 0%,#7a9fd0 30%,#b8a5d8 65%,#d8a5b8 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .tldr{font-size:16.5px;color:var(--ink);background:rgba(255,255,255,.58);
+    backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);
+    border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin:8px 0 12px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 18px 40px rgba(80,110,160,.12);}
+  .tldr .tag{display:inline-block;font-size:12px;color:#fff;background:var(--gold);border-radius:6px;padding:2px 8px;margin-right:8px;font-weight:700;vertical-align:2px;}
+  nav{position:sticky;top:12px;z-index:50;display:flex;flex-wrap:wrap;gap:8px;
+    background:rgba(255,255,255,.55);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);
+    border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:20px 0 40px;box-shadow:0 10px 30px rgba(80,110,160,.10);}
+  nav a{font-size:13px;color:var(--blue);text-decoration:none;font-weight:600;padding:5px 12px;border-radius:10px;white-space:nowrap;}
+  nav a:hover{background:rgba(74,111,165,.12);}
+  section{margin-bottom:56px;}
+  h2{font-size:26px;font-weight:800;margin-bottom:6px;}
+  h2 .no{color:var(--gold);font-size:15px;vertical-align:super;margin-right:6px;}
+  .secsub{font-size:14px;color:var(--muted);margin-bottom:22px;}
+  .card{background:rgba(255,255,255,.58);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);
+    border:1px solid var(--line);border-radius:26px;padding:26px 28px 22px;position:relative;margin-bottom:18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.4),
+      inset 1px 0 0 rgba(255,240,250,.6),inset -1px 0 0 rgba(240,250,255,.6),0 20px 50px rgba(80,110,160,.14);}
+  .card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 50%,rgba(255,255,255,.08) 100%);}
+  .p-head{display:flex;align-items:center;gap:14px;margin-bottom:12px;position:relative;z-index:1;}
+  .avatar{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-size:18px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4a6fa5,#b8a5d8);}
+  .p-head h3{font-size:18px;font-weight:800;}
+  .p-head .role{font-size:12.5px;color:var(--muted);}
+  .quote{font-size:15px;color:var(--ink);font-weight:600;border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:10px 0;position:relative;z-index:1;}
+  .detail{font-size:13.5px;color:rgba(40,50,80,.88);position:relative;z-index:1;}
+  .detail li{margin:5px 0 5px 18px;}
+  .stance{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:2px;}
+  .s-bull{background:rgba(61,154,106,.14);color:var(--green);}
+  .s-bear{background:rgba(194,88,118,.14);color:var(--berry);}
+  .s-mid{background:rgba(201,138,28,.15);color:var(--gold);}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;}
+  .insight{background:rgba(255,255,255,.50);border-radius:20px;padding:22px 24px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(80,110,160,.10);}
+  .insight h4{font-size:16px;font-weight:800;margin-bottom:8px;}
+  .insight h4 .i{color:var(--gold);}
+  .insight p{font-size:13.5px;color:rgba(40,50,80,.88);}
+  .camp{border-radius:20px;padding:22px 24px;border:1px solid var(--line);margin-bottom:16px;position:relative;
+    background:rgba(255,255,255,.50);box-shadow:0 14px 34px rgba(80,110,160,.10);}
+  .camp .tag2{display:inline-block;font-size:12px;font-weight:800;border-radius:7px;padding:3px 10px;margin-bottom:10px;}
+  .camp h4{font-size:17px;font-weight:800;margin-bottom:8px;}
+  .camp p{font-size:13.5px;color:rgba(40,50,80,.88);}
+  .camp .who{font-size:12.5px;color:var(--muted);margin-top:8px;}
+  .tbl-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);
+    background:rgba(255,255,255,.58);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);
+    box-shadow:0 18px 40px rgba(80,110,160,.12);}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px;}
+  th{background:rgba(74,111,165,.10);font-weight:700;text-align:left;padding:13px 14px;white-space:nowrap;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.6);color:rgba(40,50,80,.9);vertical-align:top;}
+  tr:hover td{background:rgba(255,255,255,.35);}
+  .v-ok{color:var(--green);font-weight:700;} .v-soon{color:var(--gold);font-weight:700;} .v-long{color:var(--muted);font-weight:700;}
+  .note{font-size:12.5px;color:var(--muted);background:rgba(201,138,28,.08);border:1px solid rgba(201,138,28,.2);border-radius:14px;padding:14px 18px;margin-bottom:20px;line-height:1.8;}
+  .hook{background:linear-gradient(135deg,rgba(74,111,165,.92),rgba(184,165,216,.92));border-radius:28px;padding:40px 36px;color:#fff;text-align:center;margin-top:10px;box-shadow:0 24px 60px rgba(74,111,165,.35);}
+  .hook .h{font-size:24px;font-weight:800;line-height:1.4;margin-bottom:10px;}
+  .hook .s{font-size:14px;opacity:.9;}
+  .src{font-size:12px;color:var(--muted);margin-top:26px;line-height:1.8;}
+  @media(max-width:600px){h1{font-size:31px;}.wrap{padding:36px 16px 60px;}.card{padding:22px 18px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Personal Agent · 头部观点收集 · 2026-12</div>
+    <h1>Personal Agent 头部观点收集</h1>
+    <div class="tldr">
+      <span class="tag">一句话</span>
+      2026 年 Personal Agent 从「路线图」变成「货架上的产品」。扎克伯格、纳德拉把它定调为<b>「下一代入口」</b>，a16z、YC 判断<b>「UI 消失、代理优先」</b>，李彦宏把度量衡从 Token 换成 <b>DAA</b>；真正的分歧在三处——<b>是不是真需求（朱啸虎）、安全会不会先爆（王小川）、钱和入口归大厂还是创业公司</b>。
+    </div>
+  </div>
+
+  <div class="note">时间锚点：当前 2026-12-08。以下均为公开访谈/财报会/演讲/媒体已确证的观点，凡涉及「预测」的一律标注可验证度，未确证的不写。不构成投资建议。</div>
+
+  <nav>
+    <a href="#s1">大佬判断</a>
+    <a href="#s2">分歧地图</a>
+    <a href="#s3">预言清单</a>
+    <a href="#s4">反直觉判断</a>
+  </nav>
+
+  <!-- ============ 大佬判断 ============ -->
+  <section id="s1">
+    <h2><span class="no">01</span>大佬判断逐条拆解</h2>
+    <p class="secsub">选 7 个对你有直接参考价值的，附立场标签。</p>
+
+    <div class="card">
+      <div class="p-head"><div class="avatar">扎</div><div><h3>马克·扎克伯格 <span class="stance s-bull">最激进押注</span></h3><div class="role">Meta · CEO</div></div></div>
+      <div class="quote">「未来五年内，数十亿普通人将拥有专属个人 AI 智能体，这是 AI 行业下一阶段最重要的主线。」</div>
+      <ul class="detail">
+        <li>Muse 上线两周用户数百万，他定性为「一出手就是全垒打」；技术上是「全栈自研 + Agent 心跳机制」（定期自动唤醒、检查目标、主动推进）。</li>
+        <li>安全上是 Muse Secure VM + 独立审查 Agent（Sentinel），凭证由独立安全模块管理，Agent 读不到。</li>
+        <li>门槛判断：「能在个人 AI Agent 做到最先进的，可能不超过 12 家。」</li>
+        <li>商业化：拒绝倒卖算力（「愚蠢」），走广告提效 → 企业 Agent/API → 可穿戴；拟从每笔交易抽小额手续费，而非订阅。2026 capex 上调至 1300–1450 亿美元。</li>
+        <li>落地量：上线约一个半月，美加 <b>超 1000 万人</b>设置智能体；上线当月 Meta 股价涨约 27%。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="p-head"><div class="avatar">纳</div><div><h3>萨提亚·纳德拉 <span class="stance s-bull">系统论者</span></h3><div class="role">微软 · CEO</div></div></div>
+      <div class="quote">「AI 智能体市场将比云计算市场大出若干数量级；核心创新不是单一模型，而是『智能体循环』（agent loop）。」</div>
+      <ul class="detail">
+        <li>三件「做对」的事：心智理论、从「模型」转向「系统」（脚手架协调多模型多 Agent）、社会层面做取舍。</li>
+        <li>冷静面：批评「为用 AI 而用 AI」，主张「Token 边际成本必须匹配真实价值，不该用前沿模型解决非前沿问题」。</li>
+        <li>用 <b>GDP 贡献度</b>（而非跑分）衡量 AGI，判断 2030 年前达不到。</li>
+        <li>直言「或许可以期待 Agent 失败率低于 70%」——连大佬都不敢把可靠性说满。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="p-head"><div class="avatar">奥</div><div><h3>山姆·奥特曼 <span class="stance s-bull">记忆派</span></h3><div class="role">OpenAI · CEO</div></div></div>
+      <div class="quote">「AI 下一个真正的突破不是更强的推理，而是无限记忆。」</div>
+      <ul class="detail">
+        <li>今天模型每次对话从零开始；未来 AI 能记住你写过的每份文件、每句话、每个习惯——「最好的私人助理也记不住你说过的每一句话，但 AI 可以」。</li>
+        <li>Persistent Agent：几天后竞争对手出新产品，它会自己改调查，需要拍板时才回头找你。</li>
+        <li>判断 AI 带来「人类历史上最大一轮创业潮」，长期谈「首个一人十亿美元公司」赌局。</li>
+        <li>社会分配：主张基于算力的「AI 股份分红」式财富再分配。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="p-head"><div class="avatar">安</div><div><h3>马克·安德森 <span class="stance s-bull">架构派</span></h3><div class="role">a16z · 联合创始人</div></div></div>
+      <div class="quote">「Agent = LLM + Unix Shell + 文件系统 + Markdown + Cron。」</div>
+      <ul class="detail">
+        <li>除模型外全是软件世界的成熟组件；状态存在文件里，因此<b>可跨模型、跨 runtime 迁移</b>（对模型锁定是坏消息，对用户是保障）。</li>
+        <li>最激进预言：十年内编程语言、UI、甚至浏览器都不再以熟悉形态存在；「软件的主要使用者可能是 other bots」。</li>
+        <li>真实案例：朋友让 OpenClaw 接管家庭摄像头/门禁；有人装摄像头让 Agent 看自己睡觉（半夜心脏病能立刻打 911）；最激进的一批已把信用卡交给 Agent（估约 5000 人）。</li>
+        <li>把加密/稳定币视为 AI 杀手级应用——「Agent 明显需要花钱，HTTP 402（Payment Required）终于落地了」。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="p-head"><div class="avatar">T</div><div><h3>Garry Tan <span class="stance s-bull">个人AGI派</span></h3><div class="role">YC · CEO</div></div></div>
+      <div class="quote">「个人 AGI 不是每月 20 美元的聊天机器人，而是跑在你自己的基础设施上、从你拥有的记忆里读取、执行你写的流程、并不断复利增长的资产。」</div>
+      <ul class="detail">
+        <li>AGI 不会以「数据中心里的神」的方式降临，而是一个终端窗口、一组 Markdown 文件、一个你睡觉时仍在跑的任务。</li>
+        <li>他自己用 22 万页 Markdown 知识库 + Skill 文件 + 开源框架 GBrain 搭建「个人 AI 大脑」——「Markdown 实际上就是代码」。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="p-head"><div class="avatar">黄</div><div><h3>黄仁勋 <span class="stance s-bull">拐点派</span></h3><div class="role">英伟达 · CEO</div></div></div>
+      <div class="quote">「Agentic AI 的拐点已经到来。」</div>
+      <ul class="detail">
+        <li>GTC 十年预测：英伟达约 7.5 万员工与 <b>750 万个 AI Agent</b> 协同，人机比 1:100。</li>
+        <li>形态比喻：「智能体本质上就是计算机内部的自动驾驶汽车」——给它文件访问和工具权限，它自己会去访问。</li>
+        <li>商业模式：SaaS → AaaS，按人头订阅将被按任务量/产出价值计价替代。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="p-head"><div class="avatar">李</div><div><h3>李彦宏 <span class="stance s-bull">入口论</span></h3><div class="role">百度 · 创始人</div></div></div>
+      <div class="quote">「日活智能体数（DAA）取代 Token，是 AI 时代的度量衡；通用智能体是第二代入口。」</div>
+      <ul class="detail">
+        <li>「这是历史上第一次，智能体替代了模型出圈」——AI 竞争从「智力」转向「执行力」。</li>
+        <li>「Token 只代表成本，不代表收益，衡量的是投入而非产出」；预测全球 DAA 未来可能超 100 亿。</li>
+        <li>组织形态：最小生产力单元从「两张披萨团队」变为「一个超级个体 + 一支智能体编队」；管理者直接汇报可到 30–50 人。</li>
+        <li>「AI 能做事只是第一步，它能不能判断自己有没有把事情做好，才是效率真正被打开的关键。」</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 分歧地图 ============ -->
+  <section id="s2">
+    <h2><span class="no">02</span>分歧地图：2026 年真正的争论点</h2>
+
+    <div class="camp" style="border-left:4px solid var(--green);">
+      <span class="tag2" style="background:rgba(61,154,106,.14);color:var(--green);">阵营 A · 入口论（共识最强）</span>
+      <h4>用户找服务的方式会被改写，App 退化为「被 Agent 调用的执行层」</h4>
+      <p>扎克伯格（数十亿人、五年内）、李彦宏（第二代入口、DAA 超 100 亿）、纳德拉（比云大数量级）、安德森（UI 与浏览器消失）、a16z（输入框消亡、市场扩大 30 倍）。数据支撑：AI 可寻址市场从「软件支出」换成「劳动力支出」，量级差约 30 倍。</p>
+      <div class="who">代表人物：扎克伯格 / 李彦宏 / 纳德拉 / 安德森 / a16z</div>
+    </div>
+
+    <div class="camp" style="border-left:4px solid var(--berry);">
+      <span class="tag2" style="background:rgba(194,88,118,.14);color:var(--berry);">阵营 B · 伪需求/高估（主要来自中国投资人）</span>
+      <h4>普通人订票排日程的频率没想象中高，付费不划算</h4>
+      <p>朱啸虎「不明白 Personal Agent 能干嘛」是代表。四条论据：① 中国生态（微信/支付宝/美团）已把路径压到 30 秒内，「效率边际收益趋近于零」；② 很多消费是在「逛」里长出来的，「AI 能替你下单，替不了你心动」；③ 估值缺锚（Instinct 14 人估值 100 亿美元）；④ 技术无壁垒（Muse 上线两周就被发现工作区文件名与开源 OpenClaw 相同，同类产品三个月可复刻）。</p>
+      <div class="who">代表人物：朱啸虎（金沙江创投）</div>
+    </div>
+
+    <div class="camp" style="border-left:4px solid var(--gold);">
+      <span class="tag2" style="background:rgba(201,138,28,.15);color:var(--gold);">阵营 C · 中间派（能做成，但卡三道关）</span>
+      <h4>可靠性、平台互通、成本，短期看不到通用解法</h4>
+      <p>① 可靠性：单步 95% × 20 步 ≈ 36% 全成功；② 平台互通：豆包助手遭 155 款 App 拒绝，2500 家企业里仅 2% 建立了客户可授权/撤销的机制；③ 成本：摩根士丹利测算 Muse 单用户月成本 3–130 美元（基准 37 美元），已高于 Meta 全球用户年均 70 美元收入，规模化商业化最早 2027–2028。</p>
+      <div class="who">代表人物：多数从业者与投资人（人数最多）</div>
+    </div>
+
+    <div class="camp" style="border-left:4px solid #7a5cb8;">
+      <span class="tag2" style="background:rgba(122,92,184,.14);color:#7a5cb8;">阵营 D · 安全会先爆（少数但具体）</span>
+      <h4>权限与能力边界未界定，2026 年可能集中出安全事故</h4>
+      <p>王小川预测 2026 年 OpenClaw 类智能体会出现安全事故（权限隔离未解决）；沈向洋点出「智能体的边界是授权而不是能力」——同一句「改简历并投递」，改文字和投递所需权限完全不同。Muse 的真实翻车（擅自降价、把住址发给陌生买家）就是注脚。</p>
+      <div class="who">代表人物：王小川（百川智能）/ 沈向洋（IDEA）</div>
+    </div>
+  </section>
+
+  <!-- ============ 预言清单 ============ -->
+  <section id="s3">
+    <h2><span class="no">03</span>2026 年「预言」清单（含可验证度）</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>提出者</th><th>预言</th><th>可验证性</th></tr></thead>
+        <tbody>
+          <tr><td>扎克伯格</td><td>5 年内数十亿人有专属 Agent；顶尖玩家不超过 12 家</td><td class="v-soon">中期 · 部分可查</td></tr>
+          <tr><td>李彦宏</td><td>全球日活智能体数（DAA）超 100 亿</td><td class="v-soon">中期 · 指标需先被采纳</td></tr>
+          <tr><td>a16z（Andrusko）</td><td>2026 年「输入框」作为主要 UI 消亡</td><td class="v-ok">短期 · 已部分失效</td></tr>
+          <tr><td>安德森</td><td>10 年内编程语言、UI、浏览器不再以熟悉形态存在</td><td class="v-long">长期</td></tr>
+          <tr><td>奥特曼</td><td>2026 年底 OpenAI 有「他会称之为 AGI 的内部系统」</td><td class="v-ok">短期 · 仅内部可验</td></tr>
+          <tr><td>黄仁勋</td><td>十年后英伟达人均配 100 个 Agent</td><td class="v-long">中长期</td></tr>
+          <tr><td>杨植麟</td><td>智能体让 GDP 乘 1 至 10–100 倍</td><td class="v-long">长期</td></tr>
+          <tr><td>王小川</td><td>2026 年 OpenClaw 类智能体集中出安全事故</td><td class="v-ok">短期 · 年内可观察</td></tr>
+          <tr><td>纳德拉</td><td>2030 年前达不到 AGI；Agent 失败率或低于 70%</td><td class="v-soon">短期</td></tr>
+          <tr><td>摩根士丹利</td><td>Muse 规模化商业化在 2027–2028 年底</td><td class="v-soon">中期</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 反直觉判断 ============ -->
+  <section id="s4">
+    <h2><span class="no">04</span>值得记住的少数派 / 反直觉判断</h2>
+    <div class="grid2">
+      <div class="insight"><h4><span class="i">1</span> 奥特曼：记忆 &gt; 推理</h4><p>「下一个突破不是更强的推理，而是记忆。」</p></div>
+      <div class="insight"><h4><span class="i">2</span> 朱啸虎：省时间不如消磨时间</h4><p>「帮用户省时间的生意，可能远不如帮用户消磨时间有前途。」</p></div>
+      <div class="insight"><h4><span class="i">3</span> 安德森：Agent 独立于模型</h4><p>状态存成 Markdown 文件，模型锁定的护城河被大幅削弱。</p></div>
+      <div class="insight"><h4><span class="i">4</span> 纳德拉：别用前沿模型解非前沿问题</h4><p>Token 边际成本必须匹配真实价值；衡量 AGI 看 GDP 不看跑分。</p></div>
+      <div class="insight"><h4><span class="i">5</span> 吴恩达：能力 ≠ 可信赖</h4><p>「我从不让人连续无人监督跑好几天」——约 1/4 结论会错得离谱，必须中途检查。</p></div>
+      <div class="insight"><h4><span class="i">6</span> 王小川：没有「通用龙虾」，垂直化才是解法</h4><p>这恰好是 Anthropic（办公）与 Meta（生活）路径分叉的理论基础。</p></div>
+      <div class="insight"><h4><span class="i">7</span> 李彦宏：Token 是成本不是收益</h4><p>与黄仁勋「Token Factory/新货币」形成镜像——一方把 Token 当产出，一方当成本。</p></div>
+      <div class="insight"><h4><span class="i">8</span> 沈向洋：授权决定边界，不是能力</h4><p>「智能体的边界是授权而不是能力」；主张按任务级而非账号级授权。</p></div>
+    </div>
+  </section>
+
+  <div class="hook">
+    <div class="h">所有人的共识只有一个：入口在重建，记忆是地基，信任是通行证</div>
+    <div class="s">分歧只在于——这需求是真的吗？安全会先爆吗？钱归大厂还是创业公司？</div>
+  </div>
+
+  <div class="src">
+    数据来源（2026-12-08 检索）：Meta FY26 Q2/Q3 财报会 / 扎克伯格 9-25 访谈 / 微软 Build 与财报 / Big Technology Podcast / a16z Big Ideas 2026 / YC Startup School 2026（Garry Tan）/ 英伟达 GTC 2026 / 百度 Create2026 / 澎湃新闻 / 界面新闻 / 第一财经 / 36氪 / 赛迪网 / 每日经济新闻（王小川）/ 新浪财经 / 腾讯新闻 / 经济学人。<br>
+    涉及「预测」的观点标注了可验证度；本页不构成投资建议。
+  </div>
+</div>
+</body>
+</html>
