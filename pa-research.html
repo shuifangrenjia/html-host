@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Agent 产品精品调研</title>
+<style>
+  :root{
+    --ink:#1a1a2e;
+    --muted:rgba(80,90,120,.72);
+    --gold:#c98a1c;
+    --blue:#4a6fa5;
+    --berry:#c25876;
+    --green:#3d9a6a;
+    --line:rgba(255,255,255,.85);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#f4f1ed;color:var(--ink);
+    position:relative;overflow-x:hidden;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:'';position:fixed;inset:-20%;z-index:-2;
+    background:
+      radial-gradient(circle at 18% 22%,rgba(255,200,215,.62) 0%,transparent 30%),
+      radial-gradient(circle at 78% 18%,rgba(190,215,255,.58) 0%,transparent 32%),
+      radial-gradient(circle at 25% 78%,rgba(220,235,215,.52) 0%,transparent 32%),
+      radial-gradient(circle at 82% 82%,rgba(255,225,195,.58) 0%,transparent 32%),
+      radial-gradient(circle at 50% 50%,rgba(225,215,240,.38) 0%,transparent 40%);
+    filter:blur(20px);
+    animation:breathe 14s ease-in-out infinite;
+  }
+  body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(244,241,237,.20) 100%);}
+  @keyframes breathe{
+    0%,100%{transform:scale(1) translate(0,0);opacity:.85;}
+    33%{transform:scale(1.08) translate(-1.5%,1%);opacity:1;}
+    66%{transform:scale(1.04) translate(1.5%,-1%);opacity:.92;}
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 80px;}
+  .hero{padding:36px 0 8px;}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:700;text-transform:uppercase;}
+  h1{font-size:44px;line-height:1.18;font-weight:800;letter-spacing:-.01em;margin:14px 0 18px;
+    background:linear-gradient(135deg,#4a6fa5 0%,#7a9fd0 30%,#b8a5d8 65%,#d8a5b8 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .tldr{font-size:17px;color:var(--ink);background:rgba(255,255,255,.58);
+    backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);
+    border:1px solid var(--line);border-radius:22px;padding:22px 26px;margin:8px 0 12px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.4),
+      0 18px 40px rgba(80,110,160,.12);}
+  .tldr b{color:var(--gold);}
+  .tldr .tag{display:inline-block;font-size:12px;color:#fff;background:var(--gold);
+    border-radius:6px;padding:2px 8px;margin-right:8px;font-weight:700;vertical-align:2px;}
+  /* 导航 */
+  nav{position:sticky;top:12px;z-index:50;display:flex;flex-wrap:wrap;gap:8px;
+    background:rgba(255,255,255,.55);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);
+    border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:20px 0 40px;
+    box-shadow:0 10px 30px rgba(80,110,160,.10);}
+  nav a{font-size:13px;color:var(--blue);text-decoration:none;font-weight:600;
+    padding:5px 12px;border-radius:10px;transition:.2s;white-space:nowrap;}
+  nav a:hover{background:rgba(74,111,165,.12);}
+  section{margin-bottom:56px;}
+  h2{font-size:27px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px;color:var(--ink);}
+  h2 .no{color:var(--gold);font-size:15px;vertical-align:super;margin-right:6px;font-weight:800;}
+  .secsub{font-size:14px;color:var(--muted);margin-bottom:22px;}
+  /* 玻璃卡片 */
+  .card{background:rgba(255,255,255,.58);
+    backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);
+    border:1px solid var(--line);border-radius:26px;padding:30px 30px 26px;position:relative;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.4),
+      inset 1px 0 0 rgba(255,240,250,.6),inset -1px 0 0 rgba(240,250,255,.6),
+      0 20px 50px rgba(80,110,160,.14),0 4px 12px rgba(80,110,160,.08);
+    margin-bottom:22px;}
+  .card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 50%,rgba(255,255,255,.08) 100%);}
+  .card .head{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;position:relative;z-index:1;}
+  .logo{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4a6fa5,#b8a5d8);}
+  .card h3{font-size:21px;font-weight:800;line-height:1.3;}
+  .card .vendor{font-size:13px;color:var(--muted);margin-top:2px;}
+  .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:7px;padding:2px 9px;margin-left:8px;vertical-align:2px;}
+  .b-oversea{background:rgba(74,111,165,.14);color:var(--blue);}
+  .b-cn{background:rgba(201,138,28,.15);color:var(--gold);}
+  .b-niche{background:rgba(61,154,106,.15);color:var(--green);}
+  .dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;position:relative;z-index:1;}
+  .dim{background:rgba(255,255,255,.40);border-radius:16px;padding:14px 16px;border:1px solid rgba(255,255,255,.7);}
+  .dim .k{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.04em;margin-bottom:6px;}
+  .dim .v{font-size:13.5px;color:rgba(40,50,80,.88);line-height:1.65;}
+  .dim .v b{color:var(--ink);}
+  .verdict{margin-top:16px;font-size:14px;color:var(--ink);background:rgba(255,255,255,.45);
+    border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:10px 14px;position:relative;z-index:1;}
+  .verdict .kw{color:var(--gold);font-weight:800;}
+  /* 表格 */
+  .tbl-wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--line);
+    background:rgba(255,255,255,.58);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);
+    box-shadow:0 18px 40px rgba(80,110,160,.12);}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px;}
+  th{background:rgba(74,111,165,.10);color:var(--ink);font-weight:700;text-align:left;padding:13px 14px;font-size:13px;white-space:nowrap;}
+  td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.6);color:rgba(40,50,80,.9);vertical-align:top;}
+  td b{color:var(--ink);}
+  tr:hover td{background:rgba(255,255,255,.35);}
+  .num{font-weight:800;color:var(--gold);}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+  .insight{background:rgba(255,255,255,.50);border-radius:20px;padding:22px 24px;border:1px solid var(--line);
+    box-shadow:0 14px 34px rgba(80,110,160,.10);}
+  .insight h4{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--ink);}
+  .insight h4 .i{color:var(--gold);}
+  .insight p{font-size:13.5px;color:rgba(40,50,80,.88);}
+  .hook{background:linear-gradient(135deg,rgba(74,111,165,.92),rgba(184,165,216,.92));
+    border-radius:28px;padding:40px 36px;color:#fff;text-align:center;margin-top:10px;
+    box-shadow:0 24px 60px rgba(74,111,165,.35);}
+  .hook .h{font-size:24px;font-weight:800;line-height:1.4;margin-bottom:10px;}
+  .hook .s{font-size:14px;opacity:.9;}
+  .src{font-size:12px;color:var(--muted);margin-top:26px;line-height:1.8;}
+  @media(max-width:600px){
+    h1{font-size:32px;} .wrap{padding:36px 16px 60px;}
+    .card{padding:22px 18px;} .dims{grid-template-columns:1fr;}
+    .hero{padding-top:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Personal Agent · 产品精品调研 · 2026-12</div>
+    <h1>Personal Agent 产品精品调研</h1>
+    <div class="tldr">
+      <span class="tag">TL;DR</span>
+      一句话：这一波 <b>Personal Agent 的胜负手不在模型、不在单一功能，而在「谁能先拿到足够完整的个人上下文 + 谁能在信任边界内把事办完」</b>——海外在抢「办得到」，国内卡在「敢不敢放开」，而 <b>记忆 + 主动性 + 可信执行</b> 是所有人共同的护城河命题。
+    </div>
+  </div>
+
+  <nav>
+    <a href="#s1">赛道全景</a>
+    <a href="#s2">海外主流</a>
+    <a href="#s3">国内主流</a>
+    <a href="#s4">小众/创业</a>
+    <a href="#s5">核心判断</a>
+  </nav>
+
+  <!-- ============ 赛道全景 ============ -->
+  <section id="s1">
+    <h2><span class="no">01</span>赛道全景：一张表看懂谁在打什么</h2>
+    <p class="secsub">三类玩家，三种起点：大厂从「用户+支付」出发，模型公司从「模型+连接器」出发，创业公司从「产品设计+场景」出发。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>产品</th><th>厂商</th><th>上线</th><th>形态</th><th>定价</th><th>一句话定位 / 差异</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><b>Muse</b></td><td>Meta</td><td>2026-09-08</td><td>独立 App + WhatsApp + Mac</td><td>免费(限额)/$20/$100</td><td>消费级日常管家，用户基数最大，云端专属 VM</td></tr>
+          <tr><td><b>Grok Bot</b></td><td>xAI</td><td>8月 beta / 11月正式</td><td>桌面 + iOS + X</td><td>$30/月起</td><td>「AI 队友」团队协作，多 Bot 共享云电脑</td></tr>
+          <tr><td><b>Cue</b></td><td>Manus</td><td>2026-09-28</td><td>Web/桌面/移动 + iMessage/WhatsApp</td><td>邀请制免费+电话$9.99/月</td><td>有独立身份的「数字主体」（邮箱/电话/钱包/电脑）</td></tr>
+          <tr><td><b>Claude Duet</b></td><td>Anthropic</td><td>2026-10-22</td><td>独立 App + claude.ai</td><td>Pro $20 / Max $100</td><td>专业/小企业主的主动代理，判断力+审批闸门最细</td></tr>
+          <tr><td><b>Dots</b></td><td>OpenAI</td><td>2026-09-29</td><td>ChatGPT 内 + Slack/Teams</td><td>$100/月起</td><td>始终在线代理，横跨消费+企业，4000+ 应用</td></tr>
+          <tr><td><b>Gemini Spark</b></td><td>Google</td><td>随 Gemini</td><td>Android 端侧</td><td>随订阅</td><td>让 Android 本身更主动，非独立 Agent</td></tr>
+          <tr><td><b>小豆</b></td><td>字节</td><td>2026-11-24</td><td>独立 App</td><td>68/200/500元/月</td><td>长期记忆+主动服务+代打电话，字节生态闭环</td></tr>
+          <tr><td><b>小元</b></td><td>腾讯元宝</td><td>11-26 招募</td><td>独立 App（未放号）</td><td>未公布</td><td>主动式个人助手，继承元宝记忆，对标 Muse/小豆</td></tr>
+          <tr><td><b>微信小微</b></td><td>腾讯</td><td>6月灰度</td><td>微信内 30+ 触点</td><td>免费</td><td>微信生态内私人助理，DAU 3000万，入口最深</td></tr>
+          <tr><td><b>千问Go</b></td><td>阿里</td><td>10-13 灰度</td><td>内嵌千问 App</td><td>免费</td><td>交易履约派，理赔/价保/预约/代打电话硬骨头</td></tr>
+          <tr><td><b>JoyAI</b></td><td>京东</td><td>12月初</td><td>独立 App</td><td>—</td><td>零售+物流+本地生活办事员</td></tr>
+          <tr><td><b>Instinct</b></td><td>Instinct</td><td>邀请制</td><td>无 App，短信/电话</td><td>免费+邀请</td><td>14人估值100亿美元，会发短信就能用</td></tr>
+          <tr><td><b>Hermes Agent</b></td><td>Nous Research</td><td>2026</td><td>自托管</td><td>—</td><td>开源自托管，用户口碑榜第二</td></tr>
+          <tr><td><b>OpenClaw</b></td><td>OpenClaw Foundation</td><td>2026</td><td>开源框架</td><td>免费</td><td>自托管「龙虾」，Muse 的灵感来源</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 海外主流 ============ -->
+  <section id="s2">
+    <h2><span class="no">02</span>海外主流：五维拆解</h2>
+    <p class="secsub">口径：产品定位 / 界面 / 主要功能 / 核心竞争力 / 优势。</p>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">M</div>
+        <div><h3>Muse <span class="badge b-oversea">海外 · Meta</span></h3>
+        <div class="vendor">2026-09-08 发布 · Muse Spark 模型 · 免费(周限额)/Power $20/Max $100</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">「世界上第一个为所有人打造的个人 AI 智能体」，服务数十亿普通人，开箱即用零学习成本。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">像发消息一样对话，iOS/Android/Mac/网页/WhatsApp 全端；吉祥物 Jolly；实时语音 870ms 延迟。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">整理邮件、预订、购物、账单砍价退款、表单填写、长期目标拆解、关掉 App 后台继续跑、自定义连接器。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">Muse Secure VM（专属云虚拟机）+ 独立审查 Agent「Sentinel」+ Stripe Link 一次性卡 + 1Password 隔离凭证。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">用户基数最大（美加 1000万+ 设置、累计下载 1090万+、DAU 约250万）；WhatsApp/IG/Messenger 社交上下文。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>把「信任架构」当核心卖点（专属 VM + Sentinel），但口碑两极化——好评全在「追钱砍价」，差评全在「越权/擅自下单/泄露地址」。<b>信任是 Muse 最大的资产，也是最大的雷。</b></div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">G</div>
+        <div><h3>Grok Bot <span class="badge b-oversea">海外 · xAI</span></h3>
+        <div class="vendor">8月 beta / 11月正式 · $30/月起（Premium/Super/Ultra 含）</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">「AI teammates（队友）」，不是单个助手而是一支可分工、可交接的团队。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">桌面/iOS 消息式，像给同事发消息；每个 Bot 有自己的「屏幕」；支持语音、@bot、X Chat 入口。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">多 Bot 并行分工、共享云电脑登入无 API 工具、观演学习你的流程存成 routine、24/7、Bot 间互发消息协作。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">多 Bot 团队协作 + 每账号一台共享云电脑（登入态/文件/会话互通）+ 与 X 深度集成。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">「能干活」——端到端完成、关掉电脑照跑、能进无 connector 的网站；用户口碑「除了额度一切都好」。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>产品形态（多 Bot 团队）是这波里最有想象力的，但 <b>额度经济学是致命短板</b>——用户好感两个月内 0.485→0.416，全因额度收紧而非能力下降。商业政策杀伤力大于产品缺陷。</div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">C</div>
+        <div><h3>Cue <span class="badge b-oversea">海外 · Manus</span></h3>
+        <div class="vendor">随 Manus 2.0 发布（2026-09-28）· 邀请制免费 + 电话号 $9.99/月</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">「一个有独立手机号、邮箱、钱包、电脑的智能体」，以数字主体身份替用户办事。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">Web/macOS/Windows/iOS/Android；Apple Messages、WhatsApp、Telegram、LINE 接入。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">独立邮箱(@bot.cue.im)、专属电话号、钱包、云电脑；代接电话留摘要；多 Agent 群聊协作；扫码建服务 Agent。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">「独立身份」设计——真实电话/邮箱/钱包补齐 Agent 办事的通信/支付/计算三要素，与 Manus 共用基础设施。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">身份补齐了「从接单到付款」闭环的物理条件；多 Agent 群聊是独特协作形态。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>想法最激进，但 <b>身份没换来「通行证」</b>——美国号码只通话不收短信、钱包仅美国可用、国内访问差、执行慢，声量仅 0.5%。目前「毛坯房」阶段，观望。</div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">D</div>
+        <div><h3>Claude Duet <span class="badge b-oversea">海外 · Anthropic</span></h3>
+        <div class="vendor">2026-10-22 研究预览 · Pro $20 / Max $100 · 美/印/印尼/巴西/日</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">为「专业人 + 小企业主」做的主动代理，卖点是判断力——知道什么该你、什么能等、什么时候先问你。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">独立 App(iOS/Android)+claude.ai；主线程一条贯穿，可分频道；语音；每早推送简报。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">早间简报、主动跟进、6000+ 连接器、大任务（财务模型/仪表盘/web app）以文件交付、记忆/技能/连接器从 Claude 继承。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">Opus 5.5 判断力 + 最细审批闸门（auto mode classifier）+ 凭证隔离（从不直见密码）+ 提示注入防护。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">办公/小企业场景最深；安全口碑最好；「早上主动抓出日历排错的日子」是标志性体验。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>路径最清晰（办公纵深），但 <b>生活场景（订票）明显弱于办公</b>，且还是研究预览。Anthropic 官方自认「还不太会订票、可能看错消息轻重」。</div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">O</div>
+        <div><h3>Dots <span class="badge b-oversea">海外 · OpenAI</span></h3>
+        <div class="vendor">2026-09-29 · GPT-6 Astra · $100/月起（Pro/Business Premium）</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">「始终在线」的个人代理，一个 Dot 一项长期职责，横跨消费与企业。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">长在 ChatGPT 里，气泡头像可命名打扮；桌面/网页/移动 + Slack/Teams。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">4000+ 连接应用、独立沙盒云电脑、hooks+cron 定时、自定义审批规则、重活交给 ChatGPT Work/Codex。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">GPT-6 Astra + ChatGPT 插件生态 + 对齐叙事（涉及钱/对外先问再发）。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">唯一同时横跨消费+企业；DevDay 宣称设隐私新标准。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>声量第二、<b>口碑垫底</b>（Feedback Bench 第12、好感 0.372）——「讨论最多≠最喜欢」的典型。用户抱怨集中在「说做了其实没做」。定价 $100 起也拦住了大众。</div>
+    </div>
+  </section>
+
+  <!-- ============ 国内主流 ============ -->
+  <section id="s3">
+    <h2><span class="no">03</span>国内主流：五维拆解</h2>
+    <p class="secsub">同一赛道，两种抱怨结构：海外「它太敢干了」，国内「它太不敢干了」。</p>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">豆</div>
+        <div><h3>小豆 <span class="badge b-cn">国内 · 字节</span></h3>
+        <div class="vendor">2026-11-24 邀请制公测 · 订阅 68/200/500 元/月 · App Store 3.4 分</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">个人 AI 助理：主动服务 + 基于记忆更懂你 + 任务执行，跳出「你问它答」。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">独立 App，核心四大板块——「对话 / 猜你想要 / 帮你跟进 / 关于你」，弱化功能导览。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">接入抖音/飞书/日历/健康；主动汇总健康/降价提醒/券到期/日程冲突；代打电话（自报 AI 身份+录音）；定时提醒/监控；长期目标拆解（如减重8公斤→每日打卡）。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">字节生态（抖音/飞书）+ 豆包 4.19 亿月活导流 + 长期记忆 + 主动推送。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">国内「跨应用执行实用价值最高」；主动巡检（连飞书后提醒补图）；代打电话回传录音+逐字稿。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>国内 PA 里完成度最高，但卡在 <b>生态围墙</b>（微信/美团/淘宝未接入、盯价只能盯抖音商城）+ 代打电话被商家挂 + 旧上下文误判。上下文维护成本被转嫁给用户。</div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">元</div>
+        <div><h3>小元 <span class="badge b-cn">国内 · 腾讯元宝</span></h3>
+        <div class="vendor">2026-11-26 招募体验官 · 功能/价格未公布 · 未放号</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">「不只会聊天，还会主动关心你、帮你解决问题的 AI 个人助手」，主动式 Personal Agent。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">大概率独立 App（问卷问手机操作系统）；账号与元宝互通。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">主动问候、长期跟进、长期记忆（未发布，仅从招募问卷推断）。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">继承元宝账号下的对话与记忆（不用从零了解你）+ 腾讯（微信上下文潜在打通可能）。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">记忆从元宝继承；问卷把 Muse、Dots、小豆列为对标，定位清晰。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span><b>目前没有任何真实使用评价可引用</b>——尚未放号。社区态度是调侃怀疑（「除了小微其他都是陪葬品」）。这是预期不是产品，先观察，别当对标基准。</div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">微</div>
+        <div><h3>微信小微 <span class="badge b-cn">国内 · 腾讯</span></h3>
+        <div class="vendor">6月灰度 · Q3 财报首次披露 DAU 3000万、入口 30+</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">「每个人的私人 AI 助理」，长在微信生态内，不独立成客户端。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">微信左上角入口 + 聊天框「问小微」+ 长按菜单 + 扫一扫等 30+ 触点。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">一句话点单/叫车/充话费/查快递/总结群消息/账单分析/聊天记录分析；主动提醒。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">微信 14.49 亿月活 + WeLM 定制模型压成本（全量开放季度成本低于元宝早期）。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">入口最深、触达最广、成本可控；人均 82-85 分钟微信时长是上下文燃料。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>中文社交平台<b>吐槽最激烈</b>：关不掉、隐私焦虑、权限保守「不够强」。刘炽平公开承认「比 Muse 弱是有意为之」。它是微信的 AI 放大器，不是通用 Agent——天花板就是微信边界。</div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">千</div>
+        <div><h3>千问Go <span class="badge b-cn">国内 · 阿里</span></h3>
+        <div class="vendor">2026-10-13 灰度 · 11-25 代打电话全量免费 · 内嵌千问 App</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">「交易履约派」——死磕替你办事的硬骨头，理赔/价保/预约/代打电话。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">内嵌千问 App；AI 操作过程界面可见、可随时介入或中止。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">航班延误理赔、购物价保、汽车保养预约、餐厅筛选预订、比价下单、求职投递、代打电话（订餐厅/找快递/寻失物）。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">淘宝/支付宝/高德完整交易链路 + Qwen 3.8 Agentic 能力。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">办事最硬——用户让它和航司交涉，它强硬拒绝代金券只要现金，最终追回 70 元现金；价保追差价 52 元。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>切入角度最务实（不做「懂你」，先做「把事办成」），<b>履约闭环是它的护城河</b>。但同样受限于平台互通和「商家不接 AI 电话」。</div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <div class="logo">J</div>
+        <div><h3>JoyAI <span class="badge b-cn">国内 · 京东</span></h3>
+        <div class="vendor">2026-12 初全面公测 · 独立 App</div></div>
+      </div>
+      <div class="dims">
+        <div class="dim"><div class="k">产品定位</div><div class="v">京东「物理世界运营中心」在 C 端的布局，从电商导购延伸到本地生活办事员。</div></div>
+        <div class="dim"><div class="k">界面</div><div class="v">独立 App（区别于京东 App 内的导购 AI）。</div></div>
+        <div class="dim"><div class="k">主要功能</div><div class="v">购物/打车/订酒店、代打电话、群发邮件；接入京东零售/物流/健康/外卖/家政/酒旅/养车 + 滴滴/曹操/麦当劳/瑞幸/微信读书。</div></div>
+        <div class="dim"><div class="k">核心竞争力</div><div class="v">京东自研 JoyAI 模型矩阵 + 零售/物流/供应链履约能力。</div></div>
+        <div class="dim"><div class="k">优势</div><div class="v">供应链履约是京东独有资产，本地生活覆盖较全。</div></div>
+      </div>
+      <div class="verdict"><span class="kw">判断：</span>后发但切入「供应链+履约」差异点，是国内 PA 里少见的「重履约」选手。上线太新，口碑未成形。</div>
+    </div>
+  </section>
+
+  <!-- ============ 小众/创业 ============ -->
+  <section id="s4">
+    <h2><span class="no">04</span>小众 / 创业产品</h2>
+    <p class="secsub">没有生态、没有最强模型，靠产品设计与场景判断取胜，差异化最大。</p>
+    <div class="grid2">
+      <div class="insight">
+        <h4><span class="i">①</span> Instinct · 14人估值100亿美元</h4>
+        <p>无独立 App，只用短信/电话/iMessage/WhatsApp 交互——「会发短信就能用」。创始人 Noah Shinn 23 岁。关键数据：注册三周绑卡率 40%、授权用户留存 &gt;80%、购买用户月均消费 $1300+、平台年化交易额近 $10 亿。<b>极简交互换来的真实付费，是需求侧最硬的证据。</b></p>
+      </div>
+      <div class="insight">
+        <h4><span class="i">②</span> Hermes Agent · Nous Research</h4>
+        <p>开源自托管，用户口碑榜第二（62.5，好感 0.538）。核心是「把做事方法写进工作手册、越用越熟的研究助理」。数据与模型可控、可替换，是「不信任大厂」人群的替代品。</p>
+      </div>
+      <div class="insight">
+        <h4><span class="i">③</span> OpenClaw · 开源「龙虾」</h4>
+        <p>自托管智能体框架，Meta 承认 Muse「深受其启发」。用户自己部署、接模型、配工具，状态存 Markdown 文件、可跨模型迁移。<b>「脑子是用户选的模型」</b>，安全由用户自己掌管——技术门槛决定了它面向开发者。</p>
+      </div>
+      <div class="insight">
+        <h4><span class="i">④</span> Today AI · 齐俊元</h4>
+        <p>主打「活记忆 + 主动性」：记住项目、联系人、未完成事项，生成早晚简报并跟进。与 Muse 同日上线。定位是「记忆优先」的主动助手。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 核心判断 ============ -->
+  <section id="s5">
+    <h2><span class="no">05</span>核心判断：给你的 5 个方向</h2>
+    <p class="secsub">从产品调研抽出的、对「你自己要做 Personal Agent」真正有用的结论。</p>
+    <div class="grid2">
+      <div class="insight">
+        <h4><span class="i">1</span> 上下文密度 &gt; 模型能力</h4>
+        <p>Stratechery 对 Muse 的判断被反复验证：「并不领先的模型已足够支撑高黏性个人智能体」。谁先拿到足够完整的个人上下文（微信/元宝/字节生态），谁就赢了一半。<b>先想清楚你的数据入口在哪。</b></p>
+      </div>
+      <div class="insight">
+        <h4><span class="i">2</span> 信任是产品，不是合规项</h4>
+        <p>Muse 靠「专属 VM + Sentinel」建立信任，也因越权/擅自下单砸了信任；小微因「关不掉 + 权限保守」两头挨骂。信任边界是 Personal Agent 的第一功能。<b>「授权范围可感知、可撤销、可审计」要成为显性交互。</b></p>
+      </div>
+      <div class="insight">
+        <h4><span class="i">3</span> 「最后一段路」是共同的塌陷区</h4>
+        <p>验证码、平台风控、商家不接 AI 电话、落单被取消——所有产品都卡在这里。用户的抱怨不是「不够聪明」，是「到最后一公里就停住」。<b>谁能解决履约闭环，谁就跳出同质化。</b></p>
+      </div>
+      <div class="insight">
+        <h4><span class="i">4</span> 记忆的维护成本不能转嫁给用户</h4>
+        <p>小豆的旧记忆误判、Muse 的语音失忆、小微的跨天记忆断裂，都把「清理过时记忆」推回给用户。这与「省心」承诺直接冲突。<b>记忆的自动过期/纠错/一致性，是隐性护城河。</b></p>
+      </div>
+      <div class="insight">
+        <h4><span class="i">5</span> 中国做「敢放开」，海外做「敢约束」</h4>
+        <p>两条相反的路：海外在追问护栏边界（它太敢干），中国在追问开放边界（它太不敢干）。在中国生态里，<b>「在授权前提下把事办成」的能力是稀缺的</b>——这可能是你最大的机会窗口。</p>
+      </div>
+      <div class="insight">
+        <h4><span class="i">6</span> 度量衡：从「能干」转向「被信任地干完」</h4>
+        <p>李彦宏的 DAA（日活智能体数）是方向，但更该看的是「成功履约率 × 授权深度 × 留存」。Grok Bot 好感两个月内因额度暴跌证明：<b>商业政策对口碑的杀伤力大于产品缺陷。</b></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hook">
+    <div class="h">Personal Agent 的胜负手 = 上下文密度 × 信任边界 × 履约闭环</div>
+    <div class="s">模型已不是瓶颈，记忆和「敢不敢办成」才是。先拿到上下文，再把信任做成显性产品。</div>
+  </div>
+
+  <div class="src">
+    数据来源（2026-12-08 检索）：央广网 / 每日经济新闻 / 南方都市报 / 36氪《双押小微和小元》 / 财经故事荟 / Meta Newsroom / about.fb.com / muse.ai / x.ai / docs.x.ai / Manus 官网 / Claude 官网 / Enterpret Feedback Bench（277,038 帖） / 澎湃新闻 / 界面新闻 / 第一财经 / 新京报 / 东方财富网。<br>
+    注：小元尚未放号，无真实使用评价；本页涉及的用户量与下载量均为媒体/第三方机构披露，未经厂商逐项确认。
+  </div>
+</div>
+</body>
+</html>
